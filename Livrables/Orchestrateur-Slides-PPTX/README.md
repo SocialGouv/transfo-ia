@@ -2,7 +2,7 @@
 
 La chaîne d'agents de l'[orchestrateur de slides](../Orchestrateur-Slides/), qui livre un fichier PowerPoint (`.pptx`) au lieu d'un deck HTML. Un orchestrateur questionne le besoin, un planificateur écrit l'histoire, l'utilisateur la valide, un travailleur écrit les slides dans une source courte, un script en construit le PowerPoint à la charte de l'État, un vérificateur contrôle le fond puis la forme. Aucun agent ne lit plus de 350 lignes de skills.
 
-Version 0.4.0 du 26 novembre 2026, à valider.
+Version 0.4.0 du 26 novembre 2026, à valider. Schéma de la chaîne : [schema.html](schema.html).
 
 ## Ce qui change par rapport à la version HTML
 
@@ -23,6 +23,7 @@ Les seize compositions, leurs emplacements, leurs limites et leurs exemples sont
 
 | Élément | Rôle |
 |---|---|
+| [schema.html](schema.html) | la chaîne en un schéma : agents, objectifs, skills, lignes lues |
 | [skills/orchestrateur-slides-pptx/](skills/orchestrateur-slides-pptx/) | le déroulé en sept étapes, les trois briefs de rôle (`references/role-*.md`), le contrôle de la carte |
 | [skills/histoire-slides/](skills/histoire-slides/) | l'histoire d'un deck : fil rouge, un message par slide, carte des messages, critique |
 | [skills/charte-dsfr-pptx/](skills/charte-dsfr-pptx/) | la source vide, seize compositions de slide, la construction du PowerPoint, la mesure des textes, la planche |
