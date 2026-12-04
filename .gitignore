@@ -18,3 +18,5 @@ _dbg_*.png
 # autre
 *cv/
 *old_pages/
+.opencode
+.kilo

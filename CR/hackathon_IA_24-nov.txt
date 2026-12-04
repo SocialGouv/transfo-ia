@@ -1,0 +1,31 @@
+accueil 9h30: les objectifs 
+
+un quart d'heure pour dire où on en est sur l'IA aux ministères
+
+prez synthétique, 4 projets par les équipes
+
+contexte besoin resultat attentu
+
+on réparti les équipes
+
+de 10h à 11h prototypage en fonction de la problématique amenée
+
+2-3 personnes pour orienter sur l'usage de l'IA
+
+11h50 on présente le résultat et le cheminement pris pour résoudre 
+
+sur les problématiques:
+3 ésquipes
+
+une de la DGEFP qui veut travailler sur le programme Agorra
+une équipe DGCS, travail déjà engagé avec l'IA, des notes de problématiques, organisation de la donnée pour l'exploité
+DGOS, eux ils sont au niveau zero de reflexion, ils ont plusieurs bases de données, des remontées d'enquête, veulent savoir comment organiser leurs données avec l'IA
+une équipe DNUM
+
+cadrer le sujet, le comprendre
+voir par quel bout on le prend
+est-ce qu'il y a des moyens pour dessiner des shémas, un processus 
+
+objectif :
+- pas d'obtenir un PoC
+- plutôt d'obtenir une approche qui permet d'itérer correctement avec l'IA
