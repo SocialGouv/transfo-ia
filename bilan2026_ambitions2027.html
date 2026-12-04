@@ -20,7 +20,7 @@
    2. en 2026 : le temps gagné, notre réponse en quatre volets, le chemin parcouru ;
    3. en 2027 : étendre ces gains et aller plus loin. Cinq chantiers, du plus prouvé au plus
       ambitieux (agent augmenté, conformité continue, usine logicielle), puis deux garanties
-      sur une même slide (souveraineté, mesure), et la demande.
+      sur une même slide (souveraineté, mesure), et la conclusion (aucune demande).
    Les slides 4 et 5 (quatre volets, chemin parcouru) viennent du deck présenté le
    19 novembre 2026, strategie-ia-communication-6-slides.html.
    Chaque chantier se lit de haut en bas : le besoin d’aujourd’hui, notre
@@ -30,6 +30,9 @@
    en 2026, bleu France = notre action (volets de 2026, chantiers de 2027), bleu clair =
    en cours, bleu pointillé = à venir, gris = le besoin ou le point de départ.
    Aucun nom de personne ni d’équipe dans les slides.
+   Variante v2 (3 décembre 2026) : slide 10, la souveraineté est présentée par paliers
+   (palier 1 acquis en 2026, palier 2 à l’étude : des serveurs dédiés) ; slide 11, la conclusion
+   ne porte plus de demande : à gauche le message et les cinq gains de 2027, à droite les deux acquis de 2026 avec leur preuve.
    ========================================================================== */
 :root{
   --bf:#000091; --bf-975:#f5f5fe; --bf-950:#ececfe; --bf-925:#e3e3fd; --bf-850:#cacafb; --bf-525:#6a6af4;
@@ -290,23 +293,29 @@ body{font-family:Marianne,arial,sans-serif;-webkit-font-smoothing:antialiased;te
 .guard__won .tag{color:var(--bf-850)}
 .guard__won strong{display:block;margin-top:10px;font-size:50px;line-height:1.08;letter-spacing:-.02em;color:#fff}
 .guard__won p span{display:block;margin-top:8px;font-size:31px;line-height:1.25;color:var(--bf-925);text-wrap:balance}
+/* La souveraineté par paliers : vert = palier acquis en 2026, bleu pointillé = palier à l’étude */
+.rungs{align-self:stretch;margin-top:16px;display:grid;gap:8px}
+.rung{display:grid;grid-template-columns:292px minmax(0,1fr);min-width:0;background:#fff}
+.rung__lvl{display:flex;align-items:center;gap:12px;padding:8px 12px;font-size:24px;line-height:1.2;font-weight:700;white-space:nowrap}
+.rung__lvl .ico{flex:none;font-size:30px}
+.rung__lvl b{display:block;font-size:28px;color:inherit}
+.rung__t{align-self:center;padding:8px 18px;font-size:28px;line-height:1.22;font-weight:500;color:var(--ink);text-wrap:balance}
+.rung--ok .rung__lvl{background:var(--ok-975);color:var(--ok)}
+.rung--next .rung__lvl{border:3px dashed var(--bf-525);color:var(--todo)}
 
-/* ---------- 11 · Conclusion : ce que nous y gagnons à gauche, la demande à droite ---------- */
+/* ---------- 11 · Conclusion : à gauche le message et les cinq gains de 2027 ; à droite, ce qui est acquis en 2026, chaque point avec sa preuve ---------- */
 .end{--aside:780px}
-.beats{margin-top:40px;display:flex;flex-direction:column;gap:24px}
+.end .split__heading{margin-top:auto}
+.end .split__title{font-size:66px;line-height:1.05;letter-spacing:-.025em}
+.end .split__title span{display:block}   /* « En 2027, à toutes. » toujours sur sa propre ligne */
+.beats{margin-top:32px;display:flex;flex-direction:column;gap:18px}
 .beats li{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:24px;align-items:center}
 .beats strong{display:block;font-size:40px;line-height:1.15;letter-spacing:-.01em}
 .beats span span{display:block;margin-top:2px;font-size:28px;line-height:1.25;color:var(--ink-2)}
-.ask{margin-top:26px;display:flex;flex-direction:column;gap:22px}
-.ask li{padding:30px 34px}
-.ask__when{display:block;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.ask strong{display:block;margin-top:10px;font-size:46px;line-height:1.14;letter-spacing:-.015em;text-wrap:balance}
-.ask__now{background:#fff}
-.ask__now .ask__when{color:var(--bf)}
-.ask__now strong{color:var(--bf)}
-.ask__then{border:3px dashed var(--bf-850)}
-.ask__then .ask__when{color:var(--bf-850)}
-.ask__then strong{font-size:38px;color:#fff}
+.plan--kept{margin-top:30px}
+.plan--kept li{color:var(--ink)}
+.plan__n .ico{font-size:52px}
+.plan__n--ok{background:var(--ok-975);color:var(--ok)}   /* vert = gagné en 2026 */
 
 /* ---------- Notes, aide, progression (hors slides) ---------- */
 .notes{display:none}
@@ -376,7 +385,7 @@ body.with-notes .deck-hint{bottom:calc(30vh + 16px)}
     <ul>
       <li>Durée&nbsp;: 20 secondes. Total du deck&nbsp;: environ 12 minutes.</li>
       <li>L’histoire en trois temps&nbsp;: l’IA est une opportunité qui vient avec des risques&nbsp;; en 2026, nous avons saisi l’opportunité et pris en charge les risques&nbsp;; en 2027, nous pouvons aller plus loin, et nous disons ce que nous y gagnons.</li>
-      <li>À la fin, une demande&nbsp;: un accord de principe sur cinq chantiers. Le budget détaillé vient ensuite.</li>
+      <li>À la fin, aucune demande&nbsp;: la conclusion reprend cette promesse, chaque point avec sa preuve.</li>
     </ul>
   </aside>
 </section>
@@ -796,11 +805,14 @@ body.with-notes .deck-hint{bottom:calc(30vh + 16px)}
         <div class="guard__risk"><p class="tag tag--warn">Face aux risques</p><p class="guard__chips"><span class="rchip"><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg>Shadow IA</span><span class="rchip"><svg class="ico" aria-hidden="true"><use href="#i-links"/></svg>Dépendance</span></p></div>
         <div class="guard__do">
           <h3 class="guard__name"><small>04 · Suite de 2026</small>Souveraineté</h3>
-          <p class="guard__t">Chaque nouvel usage de l’IA reste hors du champ d’action des puissances étrangères.</p>
-          <p class="proof"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Déjà en 2026</b> · une IA performante sans les États-Unis</span></p>
+          <p class="guard__t">La souveraineté se gagne par paliers.</p>
+          <ol class="rungs">
+            <li class="rung rung--ok"><p class="rung__lvl"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span><b>Palier 1</b> Déjà en 2026</span></p><p class="rung__t">Une IA performante, sans acteur américain dans la chaîne</p></li>
+            <li class="rung rung--next"><p class="rung__lvl"><svg class="ico" aria-hidden="true"><use href="#i-server"/></svg><span><b>Palier 2</b> À l’étude en 2027</span></p><p class="rung__t">Des serveurs dédiés, que nous ne partageons avec personne</p></li>
+          </ol>
         </div>
         <div class="guard__won"><p class="tag"><svg class="ico" aria-hidden="true"><use href="#i-award"/></svg>Ce que nous y gagnons</p>
-          <p><strong>Données protégées</strong><span>Et un travail qui continue si un modèle ou un outil nous est retiré</span></p></div>
+          <p><strong>Données mieux protégées</strong><span>Un risque en moins&nbsp;:<br>qu’une faille les expose à un autre client</span></p></div>
       </div>
       <div class="guard">
         <div class="guard__risk"><p class="tag tag--warn">Face au risque</p><p class="guard__chips"><span class="rchip"><svg class="ico" aria-hidden="true"><use href="#i-go-back"/></svg>Désorganisation</span></p></div>
@@ -819,8 +831,14 @@ body.with-notes .deck-hint{bottom:calc(30vh + 16px)}
     <ul>
       <li>Durée&nbsp;: 1 minute 15. Les deux derniers chantiers ne promettent pas un gain de plus&nbsp;: ils rendent les trois premiers sûrs.</li>
       <li>Souveraineté, le besoin&nbsp;: les trois premiers chantiers confient davantage de travail à l’IA. Plus notre travail en dépend, plus deux des risques de départ comptent&nbsp;: le shadow IA (et avec lui le Cloud Act) et la dépendance (et avec elle le retrait d’un modèle ou d’un outil).</li>
-      <li>La proposition&nbsp;: séparer nos organisations de travail du champ d’action des puissances étrangères, pour chaque nouvel usage de l’IA. C’est déjà le cas pour nos outils actuels (slide 4, volet Outiller)&nbsp;: une IA performante, sans passer par les États-Unis. Le chantier 2027 consiste à tenir cette ligne à mesure que les usages grandissent.</li>
-      <li>[À compléter&nbsp;: ce que ce chantier finance concrètement en 2027. Sans cela, la question «&nbsp;c’est déjà fait en 2026, pourquoi y revenir&nbsp;?&nbsp;» reste sans réponse.]</li>
+      <li>Le message&nbsp;: la souveraineté se gagne par paliers. La question utile est «&nbsp;à quel palier sommes-nous, et lequel visons-nous&nbsp;?&nbsp;». La Commission européenne raisonne de la même façon pour le cloud, avec une échelle à cinq niveaux (SEAL-0 à SEAL-4, cadre d’octobre 2025).</li>
+      <li>Palier 1, acquis en 2026&nbsp;: aucun acteur américain dans la chaîne. C’est déjà le cas pour nos outils actuels (slide 4, volet Outiller)&nbsp;: une IA performante, sans passer par les États-Unis. En 2027, nous tenons cette ligne pour chaque nouvel usage. Si la CNIL est citée&nbsp;: elle recommande, pour les données les plus sensibles, un hébergeur hors de portée des lois extra-européennes (toutes, pas seulement les lois américaines).</li>
+      <li>Palier 2, à l’étude en 2027&nbsp;: des serveurs dédiés. Aujourd’hui nous payons à l’usage, donc sur des serveurs partagés avec les autres clients du fournisseur. Sur un service partagé, une faille peut exposer les données d’un client à un autre&nbsp;: des chercheurs ont montré en 2025 qu’un client pouvait reconstituer les prompts d’un autre par le cache partagé du service. Des serveurs dédiés suppriment ce voisinage.</li>
+      <li>Formulation prudente&nbsp;: dire «&nbsp;une faille peut exposer nos données à un autre client&nbsp;», pas «&nbsp;le voisin lit la mémoire du GPU&nbsp;». La fuite de mémoire GPU connue (LeftoverLocals, 2024) ne touchait pas les GPU Nvidia.</li>
+      <li>«&nbsp;Ce que nous y gagnons&nbsp;» ne montre que le gain attendu en 2027, celui du palier 2&nbsp;: un risque en moins pour nos données. La continuité du travail si un modèle ou un outil nous est retiré est acquise depuis 2026 (modèles ouverts, point de passage unique, agents formés&nbsp;: slide 4). La rappeler à l’oral si la dépendance est évoquée.</li>
+      <li>[Proposition à valider] Deuxième gain du dédié, face à la dépendance&nbsp;: nous choisissons le modèle qui tourne sur nos serveurs, et combien de temps nous le gardons.</li>
+      <li>C’est la réponse à «&nbsp;c’est déjà fait en 2026, pourquoi y revenir&nbsp;?&nbsp;»&nbsp;: le palier 1 est acquis, le chantier 2027 étudie le palier 2. Ce que l’étude doit trancher&nbsp;: le coût (un serveur dédié se paie à l’heure, utilisé ou non), sa taille, et qui l’exploite. [À compléter&nbsp;: le fournisseur et un ordre de grandeur.]</li>
+      <li>Question à préparer, «&nbsp;et SecNumCloud&nbsp;?&nbsp;»&nbsp;: pour les données sensibles de l’État, la doctrine «&nbsp;cloud au centre&nbsp;» et l’article 31 de la loi SREN demandent un cloud qualifié SecNumCloud ou un cloud interministériel. Un serveur dédié n’est pas une qualification SecNumCloud&nbsp;: ce serait un palier de plus. [À valider&nbsp;: la sensibilité de nos données au sens de cette doctrine.]</li>
       <li>Mesure, le besoin&nbsp;: les gains de 2026 sont connus, tâche par tâche, par ceux qui les ont réalisés (slide 3). Ce qui manque, c’est une vue d’ensemble qui montre si un écart se creuse, entre fonctions (les développeurs vont plus vite que le métier et le design) ou entre équipes (les pratiques divergent).</li>
       <li>La proposition&nbsp;: mesurer l’effet de l’IA, équipe par équipe, sur quatre axes&nbsp;: impact, qualité, vitesse, efficience. La vitesse seule tromperait&nbsp;: une équipe peut livrer plus vite et moins bien. Lus ensemble, les quatre axes disent si la vitesse gagnée devient de la valeur livrée.</li>
       <li>[Proposition à valider] La mesure sert aussi la direction&nbsp;: elle transforme des gains décrits par les agents en gains prouvés, et permet de décider de la suite de chaque chantier sur des résultats.</li>
@@ -831,38 +849,37 @@ body.with-notes .deck-hint{bottom:calc(30vh + 16px)}
   </aside>
 </section>
 
-<!-- ======================= 11 · CONCLUSION : CE QUE NOUS Y GAGNONS, NOTRE DEMANDE ======================= -->
-<section class="slide split end" data-title="Ce que nous y gagnons, notre demande" aria-labelledby="t11">
+<!-- ======================= 11 · CONCLUSION : LE MESSAGE, ET LA PROMESSE DE LA COUVERTURE AVEC SES PREUVES ======================= -->
+<section class="slide split end" data-title="En résumé : quatre équipes aujourd’hui, toutes en 2027" aria-labelledby="t11">
   <div class="split__main">
     <p class="bm">République<br>Française</p>
     <div class="split__heading">
       <p class="kicker">En résumé</p>
-      <h2 class="split__title" id="t11">Aller plus loin en 2027&nbsp;: <span>ce que nous y gagnons</span></h2>
+      <h2 class="split__title" id="t11">L’IA fait déjà gagner du temps<br>à quatre équipes. <span>En 2027, à toutes.</span></h2>
     </div>
     <ul class="beats">
       <li><span class="sq" aria-hidden="true"><svg class="ico"><use href="#i-compasses"/></svg></span><span><strong>Du temps gagné dans toutes les fonctions</strong><span>01 · Agent augmenté</span></span></li>
       <li><span class="sq" aria-hidden="true"><svg class="ico"><use href="#i-refresh"/></svg></span><span><strong>Des applications contrôlées jour après jour</strong><span>02 · Conformité continue</span></span></li>
       <li><span class="sq" aria-hidden="true"><svg class="ico"><use href="#i-settings"/></svg></span><span><strong>Un prototype dès la sortie de réunion</strong><span>03 · Usine logicielle</span></span></li>
-      <li><span class="sq" aria-hidden="true"><svg class="ico"><use href="#i-shield"/></svg></span><span><strong>Une IA dont nous gardons la maîtrise</strong><span>04 · Souveraineté</span></span></li>
+      <li><span class="sq" aria-hidden="true"><svg class="ico"><use href="#i-shield"/></svg></span><span><strong>Des données encore mieux protégées</strong><span>04 · Souveraineté</span></span></li>
       <li><span class="sq" aria-hidden="true"><svg class="ico"><use href="#i-line-chart"/></svg></span><span><strong>Des gains prouvés, sans se désorganiser</strong><span>05 · Mesure</span></span></li>
     </ul>
     <p class="split__foot"><span><strong>Stratégie IA</strong> · Bilan 2026, ambition 2027</span><span class="s-foot__page" data-page></span></p>
   </div>
   <div class="split__aside">
-    <p class="label">Ce que nous vous demandons</p>
-    <ol class="ask">
-      <li class="ask__now"><span class="ask__when">Aujourd’hui</span><strong>Votre accord de principe sur ces cinq chantiers</strong></li>
-      <li class="ask__then"><span class="ask__when">Ensuite</span><strong>Nous revenons avec le budget détaillé, chantier par chantier</strong></li>
-      <li class="ask__then"><span class="ask__when">En 2027</span><strong>Chaque chantier avance par étapes&nbsp;: vous décidez de la suite sur des résultats mesurés</strong></li>
-    </ol>
+    <p class="label">Déjà en 2026</p>
+    <ul class="plan plan--kept">
+      <li><span class="plan__n plan__n--ok" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span><strong>Opportunité saisie</strong><small>2&nbsp;semaines devenues 2&nbsp;jours, sur une tâche de développement</small></span></li>
+      <li><span class="plan__n plan__n--ok" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><span><strong>Risques pris en charge</strong><small>Une IA sans acteur américain, quatre fonctions formées</small></span></li>
+    </ul>
   </div>
   <aside class="notes">
     <ul>
       <li>Durée&nbsp;: 1 minute, puis les questions.</li>
-      <li>En résumé&nbsp;: l’IA était une opportunité assortie de trois risques. En 2026, nous avons saisi l’opportunité et pris en charge les risques. En 2027, nous pouvons étendre ces gains et aller plus loin, et voici ce que nous y gagnons, chantier par chantier.</li>
-      <li>La demande d’aujourd’hui&nbsp;: un accord de principe sur ces cinq chantiers. Aucun montant n’est demandé à ce stade.</li>
-      <li>La suite&nbsp;: nous revenons avec le budget détaillé, chantier par chantier. [À compléter&nbsp;: la date de ce retour.]</li>
-      <li>[Proposition à valider] La troisième ligne&nbsp;: chaque chantier avance par étapes, et la direction décide de la suite sur des résultats mesurés (chantier 05). C’est ce qui rend l’accord de principe peu risqué. [À compléter&nbsp;: le premier résultat visible en 2027.]</li>
+      <li>En résumé&nbsp;: l’IA était une opportunité assortie de trois risques. En 2026, nous avons saisi l’opportunité et pris en charge les risques. En 2027, nous pouvons étendre ces gains à toutes les équipes et aller plus loin.</li>
+      <li>La slide reprend la promesse de la couverture (une opportunité saisie, des risques pris en charge, aller plus loin). À droite, les deux acquis de 2026, chacun avec sa preuve&nbsp;: le temps gagné décrit par un développeur (slide 3), une IA sans acteur américain et quatre fonctions formées (slides 3, 4 et 10). À gauche, sous le message, ce que nous gagnons à aller plus loin&nbsp;: les cinq gains de 2027, un par chantier (slides 6 à 10).</li>
+      <li>Aucune décision n’est attendue aujourd’hui. Finir sur le message du titre, puis ouvrir les questions.</li>
+      <li>Si la question «&nbsp;et maintenant&nbsp;?&nbsp;» vient&nbsp;: [à compléter&nbsp;: la suite prévue, par exemple le budget détaillé, chantier par chantier].</li>
       <li>Question à préparer, «&nbsp;combien, et par quoi commencer&nbsp;?&nbsp;»&nbsp;: [à compléter&nbsp;: un ordre de grandeur, et le chantier prioritaire].</li>
       <li>Question à préparer, «&nbsp;cinq fois plus vite, donc moins de développeurs ou de prestataires&nbsp;?&nbsp;»&nbsp;: [à compléter&nbsp;: ce que devient le temps gagné].</li>
       <li>Question à préparer, «&nbsp;combien d’agents utilisent les outils officiels&nbsp;?&nbsp;»&nbsp;: [à compléter&nbsp;: un chiffre d’usage, la meilleure preuve face au shadow IA].</li>
